@@ -12,7 +12,7 @@ exec --no-startup-id xsetroot -cursor_name left_ptr
 exec --no-startup-id sh ~/.fehbg
 exec --no-startup-id picom -b
 exec --no-startup-id nm-applet
-exec --no-startup-id kitty --class scratchpad
+exec --no-startup-id kitty --single-instance --class scratchpad
 
 #
 # Appearance
@@ -52,7 +52,7 @@ bindsym XF86MonBrightnessUp exec --no-startup-id brillo -equ 1500 -A 5%
 bindsym XF86MonBrightnessDown exec --no-startup-id brillo -equ 1500 -U 5%
 
 # terminal emulator
-bindsym $mod+Return exec xfce4-terminal
+bindsym $mod+Return exec kitty --single-instance
 
 # scratchpad terminal
 bindsym $mod+Shift+Return [class="scratchpad"] scratchpad show
