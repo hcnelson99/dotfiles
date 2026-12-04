@@ -71,6 +71,8 @@ let g:syntastic_d_compiler_options="-version=SDL_TTF -J=./fonts/"
 
 let g:slime_target = "kitty"
 
+let g:tsc_makeprg = 'npx tsc --pretty false'
+
 
 if executable('opam') && isdirectory(fnamemodify('~/.opam', ':p'))
   let g:opamshare = substitute(system('opam var share 2>/dev/null </dev/null'),'\n$','','''')
@@ -238,6 +240,7 @@ augroup vimrc
   autocmd FileType meson setl cms=#%s
   autocmd FileType sml setl cms=(*%s*)
   autocmd FileType go setl tabstop=4
+  autocmd FileType typescript compiler tsc
   autocmd FileType template setl cms=<!--%s-->
 augroup END
 
