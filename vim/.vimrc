@@ -70,6 +70,14 @@ let g:rustfmt_autosave = 1
 let g:syntastic_d_compiler_options="-version=SDL_TTF -J=./fonts/"
 
 let g:slime_target = "kitty"
+" Paste as one block so IPython doesn't mangle indentation
+let g:slime_bracketed_paste = 1
+" Python files are split into cells by '# %%' lines. Fireplace-style sending:
+" cp{motion} sends the motion (cp_ line, cpip paragraph, ...), cpp sends the
+" current cell. Visual-mode <c-c><c-c> (slime default) sends the selection.
+let g:slime_cell_delimiter = "# %%"
+autocmd FileType python nmap <buffer> cp  <Plug>SlimeMotionSend
+autocmd FileType python nmap <buffer> cpp <Plug>SlimeSendCell
 
 let g:tsc_makeprg = 'npx tsc --pretty false'
 
@@ -146,11 +154,11 @@ if exists(":tnoremap")
 endif
 
 " vim-fireplace eval entire file (like cpr for tests)
-nnoremap cpu :execute "Eval (ns-unmap *ns* '" . expand("<cword>") . ")"<cr>
-nnoremap cpR :RunAllTests<CR>
-nnoremap cpf :%Eval<CR>
-nnoremap cpe :Eval<CR>
-nnoremap cpc :Piggieback (adzerk.boot-cljs-repl/repl-env)<CR>
+autocmd FileType clojure nnoremap <buffer> cpu :execute "Eval (ns-unmap *ns* '" . expand("<cword>") . ")"<cr>
+autocmd FileType clojure nnoremap <buffer> cpR :RunAllTests<CR>
+autocmd FileType clojure nnoremap <buffer> cpf :%Eval<CR>
+autocmd FileType clojure nnoremap <buffer> cpe :Eval<CR>
+autocmd FileType clojure nnoremap <buffer> cpc :Piggieback (adzerk.boot-cljs-repl/repl-env)<CR>
 
 nnoremap <Space><Space> :MerlinErrorCheck<CR>
 nnoremap <Space>a :Ack! "\b<cword>\b" <CR>
